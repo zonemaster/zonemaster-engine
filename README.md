@@ -32,12 +32,12 @@ Zonemaster-CLI on Docker.
 
 To build your own Docker image, see the [Docker Image Creation] documentation.
 
-## Documentation
+## Technical documentation
 
-There is full POD coverage of the Perl code. The documentation can be
-read on the [CPAN site].
+For the current release of Zonemaster-Engine, refer to these documents:
 
-Documentation on Zonemaster-Engine is also found under the [docs] directory.
+ * [Zonemaster::Engine] for information about the main Perl API.
+ * [Zonemaster-Engine] for the complete distribution documentation.
 
 ## Contributing
 
@@ -67,14 +67,14 @@ be found in the [LICENSE](LICENSE) file included in this repository.
 
 [Contact and mailing lists]:                      https://github.com/zonemaster/zonemaster/blob/master/docs/contact-and-mailing-lists.md
 [Contributing to Zonemaster Engine]:              CONTRIBUTING.md
-[CPAN site]:                                      https://metacpan.org/pod/Zonemaster::Engine
 [Docker Hub]:                                     https://hub.docker.com/u/zonemaster
 [Docker Image Creation]:                          https://github.com/zonemaster/zonemaster/blob/master/docs/internal/maintenance/ReleaseProcess-create-docker-image.md
-[Docs]:                                           docs/
 [Installation]:                                   https://doc.zonemaster.net/latest/installation/zonemaster-engine.html
 [Prerequisites]:                                  https://doc.zonemaster.net/latest/installation/prerequisites.html
 [Profiles]:                                       https://metacpan.org/pod/Zonemaster::Engine::Profile
 [USING]:                                          https://doc.zonemaster.net/latest/using/cli.html
+[Zonemaster-Engine]:                              https://metacpan.org/dist/Zonemaster-Engine
+[Zonemaster::Engine]:                             https://metacpan.org/pod/Zonemaster::Engine
 [Zonemaster main repository]:                     https://github.com/zonemaster/zonemaster
 
 
