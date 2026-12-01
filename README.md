@@ -21,7 +21,8 @@ Installation instructions for Zonemaster-Engine is provided in the
 
 ## Configuration
 
-This repository does not need any specific configuration.
+Zonemaster-Engine does not require any additional configuration to run with its
+default settings. Its behavior can be customized through [profiles].
 
 ## Docker
 
@@ -64,6 +65,7 @@ be found in the [LICENSE](LICENSE) file included in this repository.
 [Docs]:                                           docs/
 [Installation]:                                   https://doc.zonemaster.net/latest/installation/zonemaster-engine.html
 [Prerequisites]:                                  https://doc.zonemaster.net/latest/installation/prerequisites.html
+[Profiles]:                                       https://metacpan.org/pod/Zonemaster::Engine::Profile
 [USING]:                                          https://doc.zonemaster.net/latest/using/cli.html
 [Zonemaster main repository]:                     https://github.com/zonemaster/zonemaster
 [Zonemaster/README.md]:                           https://github.com/zonemaster/zonemaster/blob/master/README.md
