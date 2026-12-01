@@ -39,6 +39,11 @@ read on the [CPAN site].
 
 Documentation on Zonemaster-Engine is also found under the [docs] directory.
 
+## Contributing
+
+For issue reporting and contributions to code or documentation, refer to
+[Contributing to Zonemaster Engine].
+
 ## CI artifact
 
 A tarball (`Zonemaster-Engine-<version>.tar.gz`) is built and uploaded as a GitHub Actions artifact on every push and pull request. This artifact can be useful for release testing and PR review.
@@ -49,9 +54,10 @@ To download it:
 4. Download the artifact named `Zonemaster-Engine-<version>-<short_sha>`.
 The artifact name includes the module version and the first 7 characters of the commit SHA.
 
-## Participation, Contact and Bug reporting
+## Contact
 
-For participation, contact and bug reporting, please see [Zonemaster/README.md].
+For questions, discussions and contact information, refer to [Contact and
+mailing lists].
 
 ## License
 
@@ -59,6 +65,8 @@ This is free software under a 2-clause BSD license. The full text of the license
 be found in the [LICENSE](LICENSE) file included in this repository.
 
 
+[Contact and mailing lists]:                      https://github.com/zonemaster/zonemaster/blob/master/docs/contact-and-mailing-lists.md
+[Contributing to Zonemaster Engine]:              CONTRIBUTING.md
 [CPAN site]:                                      https://metacpan.org/pod/Zonemaster::Engine
 [Docker Hub]:                                     https://hub.docker.com/u/zonemaster
 [Docker Image Creation]:                          https://github.com/zonemaster/zonemaster/blob/master/docs/internal/maintenance/ReleaseProcess-create-docker-image.md
@@ -68,7 +76,6 @@ be found in the [LICENSE](LICENSE) file included in this repository.
 [Profiles]:                                       https://metacpan.org/pod/Zonemaster::Engine::Profile
 [USING]:                                          https://doc.zonemaster.net/latest/using/cli.html
 [Zonemaster main repository]:                     https://github.com/zonemaster/zonemaster
-[Zonemaster/README.md]:                           https://github.com/zonemaster/zonemaster/blob/master/README.md
 
 
 
