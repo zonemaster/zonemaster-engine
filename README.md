@@ -44,6 +44,8 @@ For the current release of Zonemaster-Engine, refer to these documents:
 For issue reporting and contributions to code or documentation, refer to
 [Contributing to Zonemaster Engine].
 
+For contributing translations, refer to [Translating Engine, CLI and Backend].
+
 ## CI artifact
 
 A tarball (`Zonemaster-Engine-<version>.tar.gz`) is built and uploaded as a GitHub Actions artifact on every push and pull request. This artifact can be useful for release testing and PR review.
@@ -72,6 +74,7 @@ be found in the [LICENSE](LICENSE) file included in this repository.
 [Installation]:                                   https://doc.zonemaster.net/latest/installation/zonemaster-engine.html
 [Prerequisites]:                                  https://doc.zonemaster.net/latest/installation/prerequisites.html
 [Profiles]:                                       https://metacpan.org/pod/Zonemaster::Engine::Profile
+[Translating Engine, CLI and Backend]:            https://doc.zonemaster.net/latest/translation/Translating-Engine-CLI-Backend.html
 [USING]:                                          https://doc.zonemaster.net/latest/using/cli.html
 [Zonemaster-Engine]:                              https://metacpan.org/dist/Zonemaster-Engine
 [Zonemaster::Engine]:                             https://metacpan.org/pod/Zonemaster::Engine
