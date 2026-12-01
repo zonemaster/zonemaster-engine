@@ -21,10 +21,15 @@ Creating a pull request assumes that you have your proposal in a fork repository
 When you create a pull request, please always start with the `develop` branch
 and create the pull request against the same branch.
 
+## Development setup
+
+Follow the [Build Environment Preparation] instructions in the main Zonemaster
+repository to set up a development environment.
+
 
 [issues list]:                        https://github.com/zonemaster/zonemaster-engine/issues
 [create issue]:                       https://github.com/zonemaster/zonemaster-engine/issues/new
 [pull requests]:                      https://github.com/zonemaster/zonemaster-engine/pulls
 [create pull request]:                https://github.com/zonemaster/zonemaster-engine/compare
+[Build Environment Preparation]:      https://github.com/zonemaster/zonemaster/blob/develop/docs/internal/distrib-testing/README.md
 [Zonemaster/Zonemaster README]:       https://github.com/zonemaster/zonemaster#readme
-
