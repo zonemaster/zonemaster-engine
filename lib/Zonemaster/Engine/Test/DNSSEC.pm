@@ -30,28 +30,24 @@ Zonemaster::Engine::Test::DNSSEC - Module implementing tests focused on DNSSEC
 
 =cut
 
-### Table as defined in the test case specification DNSSEC05.
-### Table used in that test case.
+### Table as defined in the test case specification DNSSEC05 but also used
+### by other test cases.
 Readonly::Hash our %algo_properties => (
     0 => {
         description => q{Delete DS},
         mnemonic    => q{DELETE},
-        sig         => 0,
     },
     1 => {
         description => q{RSA/MD5},
         mnemonic    => q{RSAMD5},
-        sig         => 0,
     },
     2 => {
         description => q{Diffie-Hellman},
         mnemonic    => q{DH},
-        sig         => 0,
     },
     3 => {
         description => q{DSA/SHA1},
         mnemonic    => q{DSA},
-        sig         => 1,
     },
     4 => {
         description => q{Reserved},
@@ -60,22 +56,18 @@ Readonly::Hash our %algo_properties => (
     5 => {
         description => q{RSA/SHA-1},
         mnemonic    => q{RSASHA1},
-        sig         => 1,
     },
     6 => {
         description => q{DSA-NSEC3-SHA1},
         mnemonic    => q{DSA-NSEC3-SHA1},
-        sig         => 1,
     },
     7 => {
         description => q{RSASHA1-NSEC3-SHA1},
         mnemonic    => q{RSASHA1-NSEC3-SHA1},
-        sig         => 1,
     },
     8 => {
         description => q{RSA/SHA-256},
         mnemonic    => q{RSASHA256},
-        sig         => 1,
     },
     9 => {
         description => q{Reserved},
@@ -84,7 +76,6 @@ Readonly::Hash our %algo_properties => (
     10 => {
         description => q{RSA/SHA-512},
         mnemonic    => q{RSASHA512},
-        sig         => 1,
     },
     11 => {
         description => q{Reserved},
@@ -93,37 +84,30 @@ Readonly::Hash our %algo_properties => (
     12 => {
         description => q{GOST R 34.10-2001},
         mnemonic    => q{ECC-GOST},
-        sig         => 1,
     },
     13 => {
         description => q{ECDSA Curve P-256 with SHA-256},
         mnemonic    => q{ECDSAP256SHA256},
-        sig         => 1,
     },
     14 => {
         description => q{ECDSA Curve P-384 with SHA-384},
         mnemonic    => q{ECDSAP384SHA384},
-        sig         => 1,
     },
     15 => {
         description => q{Ed25519},
         mnemonic    => q{ED25519},
-        sig         => 1,
     },
     16 => {
         description => q{Ed448},
         mnemonic    => q{ED448},
-        sig         => 1,
     },
     17 => {
         description => q{SM2 signing algo w SM3 hash algo},
         mnemonic    => q{SM2SM3},
-        sig         => 1,
     },
     18 => {
         description => q{ML-DSA-44},
         mnemonic    => q{MLDSA44},
-        sig         => 1,
     },
     (
         map { $_ => { description => q{Unassigned}, mnemonic => q{UNASSIGNED} } }
@@ -132,7 +116,6 @@ Readonly::Hash our %algo_properties => (
     23 => {
         description => q{GOST R 34.10-2012},
         mnemonic    => q{ECC-GOST12},
-        sig         => 1,
     },
     (
         map { $_ => { description => q{Unassigned}, mnemonic => q{UNASSIGNED} } }
@@ -145,17 +128,14 @@ Readonly::Hash our %algo_properties => (
     252 => {
         description => q{Reserved for Indirect Keys},
         mnemonic    => q{INDIRECT},
-        sig         => 0,
     },
     253 => {
         description => q{private algorithm},
         mnemonic    => q{PRIVATEDNS},
-        sig         => 1,
     },
     254 => {
         description => q{private algorithm OID},
         mnemonic    => q{PRIVATEOID},
-        sig         => 1,
     },
     255 => {
         description => q{Reserved},
