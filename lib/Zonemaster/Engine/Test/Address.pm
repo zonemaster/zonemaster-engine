@@ -3,17 +3,19 @@ package Zonemaster::Engine::Test::Address;
 use v5.16.0;
 use warnings;
 
-use version; our $VERSION = version->declare("v1.0.8");
+use version; our $VERSION = version->declare( "v1.0.8" );
 
-use Carp;
-use List::MoreUtils qw[none any uniq];
+use List::MoreUtils    qw[none any uniq];
 use Locale::TextDomain qw[Zonemaster-Engine];
 use Readonly;
-
+use Zonemaster::Engine::Constants          qw[:addresses :ip];
+use Zonemaster::Engine::DNSName::Functions qw( name );
 use Zonemaster::Engine::Recursor;
-use Zonemaster::Engine::Constants qw[:addresses :ip];
+use Zonemaster::Engine::Logger;
+use Zonemaster::Engine::Logger::Global qw( global_logger );
 use Zonemaster::Engine::TestMethods;
-use Zonemaster::Engine::Util qw[name should_run_test];
+use Zonemaster::Engine::TestMethodsV2;
+use Zonemaster::Engine::Util qw[should_run_test];
 
 =head1 NAME
 
@@ -63,7 +65,7 @@ sub all {
     }
 
     return @results;
-}
+} ## end sub all
 
 =over
 
@@ -90,7 +92,7 @@ sub metadata {
               A01_LOCAL_USE_ADDR
               A01_NO_GLOBALLY_REACHABLE_ADDR
               A01_NO_NAME_SERVERS_FOUND
-              )
+            )
         ],
         address02 => [
             qw(
@@ -99,7 +101,7 @@ sub metadata {
               NO_RESPONSE_PTR_QUERY
               TEST_CASE_END
               TEST_CASE_START
-              )
+            )
         ],
         address03 => [
             qw(
@@ -109,7 +111,7 @@ sub metadata {
               NO_RESPONSE_PTR_QUERY
               TEST_CASE_END
               TEST_CASE_START
-              )
+            )
         ],
     };
 } ## end sub metadata
@@ -234,7 +236,7 @@ Returns a L<Zonemaster::Engine::Logger::Entry> object.
 
 =cut
 
-sub _emit_log { my ( $tag, $argref ) = @_; return Zonemaster::Engine->logger->add( $tag, $argref, 'Address' ); }
+sub _emit_log { my ( $tag, $argref ) = @_; return global_logger()->add( $tag, $argref, 'Address' ); }
 
 =over
 
@@ -280,7 +282,7 @@ sub _find_special_address {
 
     my @logentry_array = address01( $zone );
 
-Runs the L<Address01 Test Case|https://github.com/zonemaster/zonemaster/blob/master/docs/public/specifications/tests/Address-TP/address01.md>.
+Runs the L<Address01 Test Case|https://doc.zonemaster.net/latest/specifications/tests/Address-TP/address01.html>.
 
 Takes a L<Zonemaster::Engine::Zone> object.
 
@@ -296,10 +298,10 @@ sub address01 {
     local $Zonemaster::Engine::Logger::TEST_CASE_NAME = 'Address01';
     push my @results, _emit_log( TEST_CASE_START => { testcase => $Zonemaster::Engine::Logger::TEST_CASE_NAME } );
 
-    my @nss = uniq grep { $_->isa('Zonemaster::Engine::Nameserver') } (
-                @{ Zonemaster::Engine::TestMethodsV2->get_del_ns_names_and_ips( $zone ) // [] },
-                @{ Zonemaster::Engine::TestMethodsV2->get_zone_ns_names_and_ips( $zone ) // [] }
-              );
+    my @nss = uniq grep { $_->isa( 'Zonemaster::Engine::Nameserver' ) } (
+        @{ Zonemaster::Engine::TestMethodsV2->get_del_ns_names_and_ips( $zone )  // [] },
+        @{ Zonemaster::Engine::TestMethodsV2->get_zone_ns_names_and_ips( $zone ) // [] },
+    );
 
     unless ( @nss ) {
         push @results, _emit_log( A01_NO_NAME_SERVERS_FOUND => {} );
@@ -309,7 +311,7 @@ sub address01 {
     my ( @documentation_addr, @local_use_addr, @not_globally_reachable, @globally_reachable );
     my %ip_already_processed;
 
-    NSS:
+  NSS:
     foreach my $ns ( @nss ) {
         my $ns_ip = $ns->address->short;
 
@@ -328,7 +330,8 @@ sub address01 {
                 next;
             }
 
-            my @categories = ( 'Private-Use', 'Loopback', 'Link Local', 'Link-Local', 'Unique-Local', 'Shared Address Space' );
+            my @categories =
+              ( 'Private-Use', 'Loopback', 'Link Local', 'Link-Local', 'Unique-Local', 'Shared Address Space' );
             foreach my $category ( @categories ) {
                 if ( index( $ip_category, $category ) != -1 ) {
                     push @local_use_addr, @matching_nss;
@@ -340,51 +343,48 @@ sub address01 {
                 push @not_globally_reachable, @matching_nss;
                 next;
             }
-        }
+        } ## end if ( $ip_details_ref )
 
         push @globally_reachable, @matching_nss;
-    }
+    } ## end NSS: foreach my $ns ( @nss )
 
     if ( @globally_reachable ) {
         push @results,
-            _emit_log(
-                A01_GLOBALLY_REACHABLE_ADDR => {
-                    ns_list => join( q{;}, uniq sort @globally_reachable )
-                }
-            );
+          _emit_log(
+            A01_GLOBALLY_REACHABLE_ADDR => {
+                ns_list => join( q{;}, uniq sort @globally_reachable )
+            }
+          );
     }
     else {
-        push @results,
-            _emit_log(
-                A01_NO_GLOBALLY_REACHABLE_ADDR => {}
-            );
+        push @results, _emit_log( A01_NO_GLOBALLY_REACHABLE_ADDR => {} );
     }
 
     if ( @documentation_addr ) {
         push @results,
-            _emit_log(
-                A01_DOCUMENTATION_ADDR => {
-                    ns_list => join( q{;}, uniq sort @documentation_addr )
-                }
-            );
+          _emit_log(
+            A01_DOCUMENTATION_ADDR => {
+                ns_list => join( q{;}, uniq sort @documentation_addr )
+            }
+          );
     }
 
     if ( @local_use_addr ) {
         push @results,
-            _emit_log(
-                A01_LOCAL_USE_ADDR => {
-                    ns_list => join( q{;}, uniq sort @local_use_addr )
-                }
-            );
+          _emit_log(
+            A01_LOCAL_USE_ADDR => {
+                ns_list => join( q{;}, uniq sort @local_use_addr )
+            }
+          );
     }
 
     if ( @not_globally_reachable ) {
         push @results,
-            _emit_log(
-                A01_ADDR_NOT_GLOBALLY_REACHABLE => {
-                    ns_list => join( q{;}, uniq sort @not_globally_reachable )
-                }
-            );
+          _emit_log(
+            A01_ADDR_NOT_GLOBALLY_REACHABLE => {
+                ns_list => join( q{;}, uniq sort @not_globally_reachable )
+            }
+          );
     }
 
     return ( @results, _emit_log( TEST_CASE_END => { testcase => $Zonemaster::Engine::Logger::TEST_CASE_NAME } ) );
@@ -396,7 +396,7 @@ sub address01 {
 
     my @logentry_array = address02( $zone );
 
-Runs the L<Address02 Test Case|https://github.com/zonemaster/zonemaster/blob/master/docs/public/specifications/tests/Address-TP/address02.md>.
+Runs the L<Address02 Test Case|https://doc.zonemaster.net/latest/specifications/tests/Address-TP/address02.html>.
 
 Takes a L<Zonemaster::Engine::Zone> object.
 
@@ -415,8 +415,10 @@ sub address02 {
     my %ips;
     my $ptr_query;
 
-    foreach
-      my $local_ns ( @{ Zonemaster::Engine::TestMethods->method4( $zone ) }, @{ Zonemaster::Engine::TestMethods->method5( $zone ) } )
+    foreach my $local_ns (
+        @{ Zonemaster::Engine::TestMethods->method4( $zone ) },
+        @{ Zonemaster::Engine::TestMethods->method5( $zone ) },
+      )
     {
 
         next if $ips{ $local_ns->address->short };
@@ -431,7 +433,7 @@ sub address02 {
         if ( $p and $p->rcode eq q{NOERROR} and $p->get_records( q{CNAME}, q{answer} ) ) {
             my ( $cname ) = $p->get_records( q{CNAME}, q{answer} );
             $ptr_query = $cname->cname;
-            $p = Zonemaster::Engine::Recursor->recurse( $ptr_query, q{PTR} );
+            $p         = Zonemaster::Engine::Recursor->recurse( $ptr_query, q{PTR} );
         }
 
         if ( $p ) {
@@ -471,7 +473,7 @@ sub address02 {
 
     my @logentry_array = address03( $zone );
 
-Runs the L<Address03 Test Case|https://github.com/zonemaster/zonemaster/blob/master/docs/public/specifications/tests/Address-TP/address03.md>.
+Runs the L<Address03 Test Case|https://doc.zonemaster.net/latest/specifications/tests/Address-TP/address03.html>.
 
 Takes a L<Zonemaster::Engine::Zone> object.
 

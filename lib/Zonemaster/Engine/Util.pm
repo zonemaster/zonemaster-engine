@@ -3,16 +3,15 @@ package Zonemaster::Engine::Util;
 use v5.16.0;
 use warnings;
 
-use version; our $VERSION = version->declare("v1.1.13");
+use version; our $VERSION = version->declare( "v1.1.13" );
 
 use Exporter 'import';
+
 BEGIN {
     our @EXPORT_OK = qw[
       escape_unprintable
       info
       ipversion_ok
-      name
-      ns
       parse_hints
       should_run_test
       scramble_case
@@ -22,26 +21,21 @@ BEGIN {
     our %EXPORT_TAGS = ( all => \@EXPORT_OK );
 
     ## no critic (Modules::ProhibitAutomaticExportation)
-    our @EXPORT = qw[ ns info name scramble_case ];
+    our @EXPORT = qw[ info scramble_case ];
 }
 
 use Net::DNS::ZoneFile;
-use Pod::Simple::SimpleTree;
 
 use Zonemaster::Engine::Constants qw[:ip :soa];
 use Zonemaster::Engine::DNSName;
+use Zonemaster::Engine::Logger::Global qw( global_logger );
 use Zonemaster::Engine::Profile;
-use Zonemaster::Engine::Nameserver;
-
-sub ns {
-    my ( $name, $address ) = @_;
-    return Zonemaster::Engine::Nameserver->new( { name => $name, address => $address } );
-}
+use Zonemaster::Engine::Zone;
 
 sub info {
     my ( $tag, $argref ) = @_;
 
-    return Zonemaster::Engine->logger->add( $tag, $argref );
+    return global_logger()->add( $tag, $argref );
 }
 
 sub zone {
@@ -73,13 +67,6 @@ sub ipversion_ok {
 
 sub test_levels {
     return Zonemaster::Engine::Profile->effective->get( q{test_levels} );
-}
-
-## no critic (Subroutines::RequireArgUnpacking)
-sub name {
-    # We do not unpack @_ here for performance reasons.
-    # If we did, the calling convention is: my ( $name ) = @_.
-    return Zonemaster::Engine::DNSName->new( @_ );
 }
 
 # Function from CPAN package Text::Capitalize that causes
@@ -169,21 +156,22 @@ sub parse_hints {
 
     # Extract hint data
     my %hints;
-    for my $rr ( @{ $rrs } ) {
+    for my $rr ( @{$rrs} ) {
         if ( $rr->type eq 'A' or $rr->type eq 'AAAA' ) {
-            push @{ $hints{$rr->owner} }, $rr->address;
+            push @{ $hints{ $rr->owner } }, $rr->address;
         }
     }
 
     return \%hints;
-}
+} ## end sub parse_hints
 
 sub serial_gt {
     my ( $sa, $sb ) = @_;
 
-    return ( ( $sa < $sb and ( ($sb - $sa) > 2**( $SERIAL_BITS - 1 ) ) ) or
-             ( $sa > $sb and ( ($sa - $sb) < 2**( $SERIAL_BITS - 1 ) ) )
-           );
+    return (
+             ( $sa < $sb and ( ( $sb - $sa ) > 2**( $SERIAL_BITS - 1 ) ) )
+          or ( $sa > $sb and ( ( $sa - $sb ) < 2**( $SERIAL_BITS - 1 ) ) )
+    );
 }
 
 {
@@ -199,21 +187,21 @@ sub serial_gt {
     # <https://perldoc.perl.org/5.28.0/perldelta#Initialisation-of-aggregate-state-variables>.
     my @substitution_table = map {
         if ( $_ == 92 ) {
-            '\\\\'
+            '\\\\';
         }
         elsif ( $_ >= 32 and $_ <= 126 ) {
-            chr $_
+            chr $_;
         }
         else {
-            sprintf '\%03d', $_
+            sprintf '\%03d', $_;
         }
-    } 0..255;
+    } 0 .. 255;
 
     sub escape_unprintable {
         my ( $input ) = @_;
 
         my $output = '';
-        $output .= $substitution_table[$_] foreach (unpack "C*", $input);
+        $output .= $substitution_table[$_] foreach ( unpack "C*", $input );
 
         return $output;
     }
@@ -229,8 +217,6 @@ Zonemaster::Engine::Util - utility functions for other Zonemaster modules
 
     use Zonemaster::Engine::Util;
     info(TAG => { some => 'argument'});
-    my $ns = ns($name, $address);
-    my $name = name('whatever.example.org');
 
 =head1 EXPORTED FUNCTIONS
 
@@ -240,14 +226,6 @@ Zonemaster::Engine::Util - utility functions for other Zonemaster modules
 
 Creates and returns a L<Zonemaster::Engine::Logger::Entry> object. The object
 is also added to the global logger object's list of entries.
-
-=item ns($name, $address)
-
-Creates and returns a nameserver object with the given name and address.
-
-=item name($string_name_or_zone)
-
-Creates and returns a L<Zonemaster::Engine::DNSName> object for the given argument.
 
 =item zone($name)
 

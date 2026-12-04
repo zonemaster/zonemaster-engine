@@ -1,6 +1,9 @@
 use Test::More;
 
-BEGIN { use_ok( 'Zonemaster::Engine::DNSName' ); }
+BEGIN {
+    use_ok( 'Zonemaster::Engine::DNSName' );
+    use_ok( 'Zonemaster::Engine::DNSName::Functions', qw( name ) );
+}
 use Zonemaster::Engine;
 
 is_deeply( Zonemaster::Engine::DNSName->new( { labels => [qw(www iis se)] } )->labels, [ 'www', 'iis', 'se' ] );
@@ -9,7 +12,7 @@ my $name = Zonemaster::Engine::DNSName->new( 'www.iis.se' );
 is_deeply( $name->labels, [ 'www', 'iis', 'se' ] );
 
 my $root = Zonemaster::Engine::DNSName->new( '' );
-is_deeply( $root->labels, [] );
+is_deeply( $root->labels,                                   [] );
 is_deeply( Zonemaster::Engine::DNSName->new( '.' )->labels, [] );
 
 is( $name->string, 'www.iis.se',  'Default, no final dot' );
@@ -21,7 +24,7 @@ is( $root->fqdn, '.', 'Root fqdn OK.' );
 ok( '.' eq $root, 'Root equal with dot' );
 ok( $root eq '.', 'Root equal with dot, other way around' );
 
-is( Zonemaster::Engine::DNSName->new({ labels => [qw(www nic se)] }), 'www.nic.se' );
+is( Zonemaster::Engine::DNSName->new( { labels => [qw(www nic se)] } ), 'www.nic.se' );
 is_deeply( Zonemaster::Engine::DNSName->new( 'www.nic.se.' )->labels, [qw(www nic se)] );
 
 is( $name->next_higher,              'iis.se' );
@@ -49,5 +52,7 @@ my $zone  = Zonemaster::Engine->zone( 'nic.se' );
 my $zname = Zonemaster::Engine::DNSName->new( $zone );
 isa_ok( $zname, 'Zonemaster::Engine::DNSName' );
 is( $zname, 'nic.se' );
+
+isa_ok( name( "foo.bar.com" ), 'Zonemaster::Engine::DNSName' );
 
 done_testing;

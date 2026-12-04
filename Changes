@@ -1,5 +1,15 @@
 Release history for Zonemaster component Zonemaster-Engine
 
+v9.0.1 2026-09-30 (part of Zonemaster v2026.1.2 release)
+
+ [Fixes]
+ - Updates the CNAME resolution (#1518)
+ - Rewrites test case Zone09 implementation (#1543)
+ - Rewrites test case Consistency05 implementation (#1547)
+ - Fixes MethodsV2 when dealing with fake delegation (#1546)
+ - Adds missing DNSKEY/DS algorithm comparison in DNSSEC02 (#1551)
+
+
 v9.0.0 2026-06-29 (part of Zonemaster v2026.1 release)
 
  [Breaking changes]
@@ -139,7 +149,7 @@ v6.0.0 2024-07-01 (part of Zonemaster v2024.1 release)
  - Using 'profile.json' that comes with the Zonemaster::Engine
    installation as a template for custom profile is no longer supported.
    For the new supported way of extracting the default profile, see
-   https://github.com/zonemaster/zonemaster/blob/master/docs/public/configuration/profiles.md#default-profile (#1339)
+   https://doc.zonemaster.net/v2024.1/configuration/profiles.html (#1339)
 
  [Features]
  - Makes it possible to run single testcase via test_zone() (#1312)

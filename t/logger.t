@@ -5,9 +5,11 @@ use Test::More;
 
 BEGIN {
     use_ok( 'Zonemaster::Engine' );
+    use_ok( 'Zonemaster::Engine::DNSName::Functions', qw( name ) );
     use_ok( 'Zonemaster::Engine::Util' );
     use_ok( 'Zonemaster::Engine::Logger' );
     use_ok( 'Zonemaster::Engine::Logger::Entry' );
+    use_ok( 'Zonemaster::Engine::Logger::Filter' );
     use_ok( 'Zonemaster::Engine::Exception' );
 }
 
@@ -37,7 +39,7 @@ ok( scalar( @{ Zonemaster::Engine->logger->entries } ) >= 2, 'expected number of
 
 like( "$entry", qr/System:Unspecified:TEST an=argument/, 'stringification overload' );
 
-$entry = info( 'TEST2', { an => 'argument', domain => Zonemaster::Engine::Util::name( 'logger.test.example' ) } );
+$entry = info( 'TEST2', { an => 'argument', domain => name( 'logger.test.example' ) } );
 
 # FIXME: Ideally, we really should instead have domain=logger.test.example
 # without the double quotes around the domain name.
@@ -57,17 +59,20 @@ $entry = info( 'TEST2', { an => 'argument', domain => Zonemaster::Engine::Util::
 is(
     "$entry",
     'System:Unspecified:TEST2 an=argument; domain="logger.test.example"',
-    'stringification overload works with DNS names' );
+    'stringification overload works with DNS names',
+);
 is_deeply(
-    (decode_json $log->json)->[-1]->{args},
+    ( decode_json $log->json )->[-1]->{args},
     {
-        an => 'argument',
-        domain => 'logger.test.example'
+        an     => 'argument',
+        domain => 'logger.test.example',
     },
-    'entry arguments serialize to JSON' );
+    'entry arguments serialize to JSON',
+);
 
 is( $entry->level, 'DEBUG', 'right level' );
-my $example = Zonemaster::Engine::Logger::Entry->new({ module => 'Basic', tag => 'B02_NS_BROKEN', testcase => 'Basic02' } );
+my $example =
+  Zonemaster::Engine::Logger::Entry->new( { module => 'Basic', tag => 'B02_NS_BROKEN', testcase => 'Basic02' } );
 is( $example->level,         'ERROR', 'expected level' );
 is( $example->numeric_level, 4,       'expected numeric level' );
 
@@ -100,9 +105,9 @@ isa_ok( $err, 'Zonemaster::Engine::Exception' );
 is( "$err", 'canary' );
 $log->callback( undef );
 
-Zonemaster::Engine::Logger->reset_config();
-$json = read_file( "t/profiles/profile.json" );
-$profile_test  = Zonemaster::Engine::Profile->from_json( $json );
+Zonemaster::Engine::Logger::Filter->reset_config();
+$json         = read_file( "t/profiles/profile.json" );
+$profile_test = Zonemaster::Engine::Profile->from_json( $json );
 ok( Zonemaster::Engine::Profile->effective->merge( $profile_test ), 'profile loaded' );
 $log->add( FILTER_THIS => { when => 1, and => 'this' } );
 my $filtered = $log->entries->[-1];
@@ -127,12 +132,13 @@ ok( length( $all_json ) > length( $some_json ), 'All longer than some' );
 like(
     $some_json,
 qr[[{"args":{"exception":"in callback at t/logger.t line 47, <DATA> line 1.\n"},"level":"ERROR","module":"SYSTEM","tag":"LOGGER_CALLBACK_ERROR","timestamp":0.\d+}]],
-    'JSON looks OK'
+    'JSON looks OK',
 );
 
-Zonemaster::Engine::Logger->reset_config();
-Zonemaster::Engine::Profile->effective->set( q{test_levels}, {"BASIC" => {"B02_NS_BROKEN" => "GURKSALLAD" }});
-my $fail = Zonemaster::Engine::Logger::Entry->new( { module => 'Basic', tag => 'B02_NS_BROKEN', testcase => 'Basic02' } );
+Zonemaster::Engine::Logger::Filter->reset_config();
+Zonemaster::Engine::Profile->effective->set( q{test_levels}, { "BASIC" => { "B02_NS_BROKEN" => "GURKSALLAD" } } );
+my $fail =
+  Zonemaster::Engine::Logger::Entry->new( { module => 'Basic', tag => 'B02_NS_BROKEN', testcase => 'Basic02' } );
 like( exception { $fail->level }, qr/Unknown level string: GURKSALLAD/, 'Dies on unknown level string' );
 
 done_testing;
