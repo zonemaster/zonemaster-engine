@@ -257,7 +257,7 @@ sub get_parent_ns_names_and_ips {
                         }
                     } ## end else [ if ( $intermediate_query_name...)]
                 } ## end elsif ( $p_soa->is_redirect...)
-                elsif ( $p_soa->rcode eq 'NOERROR' and $p_soa->aa ) {
+                elsif ( ( $p_soa->rcode eq 'NOERROR' or $p_soa->rcode eq 'NXDOMAIN' ) and $p_soa->aa ) {
                     next LOOP if $intermediate_query_name->string ne $zone->name->string;
                 }
 

@@ -20,7 +20,8 @@ all_tags qw(B01_CHILD_IS_ALIAS
   B01_PARENT_NOT_FOUND
   B01_PARENT_UNDETERMINED
   B01_ROOT_HAS_NO_PARENT
-  B01_SERVER_ZONE_ERROR);
+  B01_SERVER_ZONE_ERROR
+  B01_UNEXPECTED_NXDOMAIN);
 
 # Common hint file (test-zone-data/COMMON/hintfile)
 root_hints
@@ -115,6 +116,60 @@ scenario 'CHILD-ALIAS-2' => sub {
 
 scenario 'ZONE-ERR-GRANDPARENT-{1..3}' => sub {
     expect qw(B01_CHILD_FOUND B01_PARENT_FOUND B01_SERVER_ZONE_ERROR);
+    forbid_others;
+};
+
+scenario 'INC-DEL-N-NXDOMAIN-ON-IM-NAME-1' => sub {
+    zone 'child.im.parent.inc-del-n-nxdomain-on-im-name-1.basic01.xa';
+    expect qw(B01_CHILD_FOUND B01_INCONSISTENT_DELEGATION B01_PARENT_FOUND);
+    forbid_others;
+};
+
+scenario 'NXDOMAIN-ON-IM-NAME-1' => sub {
+    zone 'child.parent.im.nxdomain-on-im-name-1.basic01.xa';
+    expect qw(B01_CHILD_FOUND B01_PARENT_FOUND B01_UNEXPECTED_NXDOMAIN);
+    forbid_others;
+};
+
+scenario 'NXDOMAIN-ON-IM-NAME-2' => sub {
+    zone 'child.im.parent.nxdomain-on-im-name-2.basic01.xa';
+    expect qw(B01_CHILD_FOUND B01_PARENT_FOUND B01_UNEXPECTED_NXDOMAIN);
+    forbid_others;
+};
+
+scenario 'NXDOMAIN-ON-IM-NAME-3' => sub {
+    zone 'child.im.parent.im.nxdomain-on-im-name-3.basic01.xa';
+    expect qw(B01_CHILD_FOUND B01_PARENT_FOUND B01_UNEXPECTED_NXDOMAIN);
+    forbid_others;
+};
+
+scenario 'NXDOMAIN-N-NON-AA-ON-IM-NAME-1' => sub {
+    zone 'child.parent.im.nxdomain-n-non-aa-on-im-name-1.basic01.xa';
+    expect qw(B01_NO_CHILD B01_PARENT_NOT_FOUND B01_SERVER_ZONE_ERROR);
+    forbid_others;
+};
+
+scenario 'NXDOMAIN-N-NON-AA-ON-IM-NAME-2' => sub {
+    zone 'child.im.parent.nxdomain-n-non-aa-on-im-name-2.basic01.xa';
+    expect qw(B01_NO_CHILD B01_PARENT_NOT_FOUND B01_SERVER_ZONE_ERROR);
+    forbid_others;
+};
+
+scenario 'SERVFAIL-ON-IM-NAME-1' => sub {
+    zone 'child.im.parent.servfail-on-im-name-1.basic01.xa';
+    expect qw(B01_NO_CHILD B01_PARENT_NOT_FOUND B01_SERVER_ZONE_ERROR);
+    forbid_others;
+};
+
+scenario 'REFUSED-ON-IM-NAME-1' => sub {
+    zone 'child.im.parent.refused-on-im-name-1.basic01.xa';
+    expect qw(B01_NO_CHILD B01_PARENT_NOT_FOUND B01_SERVER_ZONE_ERROR);
+    forbid_others;
+};
+
+scenario 'NOERROR-N-NON-AA-ON-IM-NAME-1' => sub {
+    zone 'child.im.parent.noerror-n-non-aa-on-im-name-1.basic01.xa';
+    expect qw(B01_NO_CHILD B01_PARENT_NOT_FOUND B01_SERVER_ZONE_ERROR);
     forbid_others;
 };
 
