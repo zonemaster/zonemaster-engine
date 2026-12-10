@@ -96,6 +96,7 @@ t/normalization.t
 t/packet.t
 t/pod-coverage.t
 t/pod.t
+t/preset-profiles.t
 t/profiles.t
 t/profiles/policy.json
 t/profiles/profile.json
