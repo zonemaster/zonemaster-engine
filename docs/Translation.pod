@@ -14,7 +14,7 @@ executed from that directory.
 =head2 For translators
 
 Instructions for translators can be found at
-L<https://github.com/zonemaster/zonemaster/blob/develop/docs/internal/maintenance/Instructions-for-translators.md>
+L<https://doc.zonemaster.net/latest/translation/Translating-Engine-CLI-Backend.html>
 
 =head2 For developers of Zonemaster test modules
 

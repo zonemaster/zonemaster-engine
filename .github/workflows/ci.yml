@@ -56,6 +56,13 @@ jobs:
             libtool \
             m4 \
 
+      - name: CPAN dependencies
+        run: |
+          cpanm --sudo --notest \
+            Perl::Critic::Policy::ProhibitUnusedImports \
+            Perl::Critic::StricterSubs \
+            Test::Perl::Critic
+
       - name: Install Zonemaster::LDNS (latest)
         if: ${{ matrix.compatibility == 'latest' }}
         run: |
